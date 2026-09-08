@@ -1,0 +1,28 @@
+# Cloudflare Pages redirects — affiliate link manager
+# 記事側は必ず /go/<name> を使う。プログラム変更時はこのファイルだけ直せばサイト全体が切り替わる。
+# 形式: /go/<name>  <実URL>  302
+# ※302にしておくと後から差し替えてもブラウザにキャッシュされ続けない。
+
+# --- eSIM / connectivity (最優先・高料率) ---
+/go/klook-esim      https://www.klook.com/  302
+/go/airalo          https://www.airalo.com/  302
+/go/ubigi           https://www.ubigi.com/  302
+/go/sakura-mobile   https://www.sakuramobile.jp/  302
+
+# --- experiences / tickets ---
+/go/klook           https://www.klook.com/  302
+/go/getyourguide    https://www.getyourguide.com/  302
+/go/viator          https://www.viator.com/  302
+
+# --- rail passes ---
+/go/jr-pass         https://www.klook.com/  302
+
+# --- accommodation ---
+/go/booking         https://www.booking.com/  302
+/go/agoda           https://www.agoda.com/  302
+
+# --- products (self) ---
+/go/planner         https://gumroad.com/  302
+/go/planner-etsy    https://www.etsy.com/  302
+
+# SPA-ish fallback は不要（静的サイトのため）

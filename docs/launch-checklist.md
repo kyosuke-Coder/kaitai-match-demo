@@ -11,12 +11,16 @@
 - [ ] これで「売れる状態」が完成。リンクが手に入る
 
 **明日の夜（30分）**
-- [ ] Pinterestビジネスアカウント開設 → pin1/pin2を投稿、リンク先はGumroad
+- [ ] **Cloudflare Pagesに `site/` をデプロイ**（ドメイン不要・まず *.pages.dev で公開）
+      → アフィリエイト審査には「稼働中のサイト」が要るので、これが最優先タスクになった
 - [ ] 就業規則の副業規定を確認（並行で）
 
-**週末（半日）**
-- [ ] Etsyショップ開設（本人確認・銀行/Payoneer接続）→ 同商品を$4.90で出品 ＋ Etsy内広告$1/日
-- [ ] Cloudflare Pagesに `site/` をデプロイ（ドメインは後からでも可・まず *.pages.dev で公開）→ サイトのボタンをGumroad/Etsy実URLに差し替え
+**週末（半日）— アフィリエイト申請が本命**
+- [ ] **Klook・Airalo・GetYourGuideに申請**（サイトURLを添えて。詳細: `docs/affiliate-programs.md`）
+- [ ] 承認され次第、`site/_redirects` の `/go/*` を実アフィリエイトURLに差し替え（記事は1本も触らない）
+- [ ] money page 2本の「VERIFY BEFORE PUBLISHING」項目を実確認（eSIM価格・JR運賃・パス価格）
+- [ ] Pinterestビジネスアカウント開設 → pin1/pin2を投稿
+- [ ] Etsyショップ開設（本人確認・銀行/Payoneer接続）→ プランナーを$4.90で出品
 
 **2週間後**
 - [ ] 初計測（表示・お気に入り・購入）→ 数字で次の一手

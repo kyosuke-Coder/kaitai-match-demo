@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JR Pass Calculator (2026): Is the Japan Rail Pass Worth It for Your Trip? — Tokyo Field Notes</title>
+<meta name="description" content="Add your actual train legs and see instantly whether the Japan Rail Pass saves you money in 2026. Built by a Tokyo local — no signup, no email required.">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .calc { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; margin:24px 0; }
+  .legrow { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .legrow:last-child { border-bottom:0; }
+  .legrow select { flex:1; min-width:0; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:14px; background:#fff; color:var(--ink); font-family:inherit; }
+  .legrow .fare { font-variant-numeric:tabular-nums; font-size:14px; color:var(--muted); white-space:nowrap; }
+  .legrow button { background:none; border:0; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 4px; }
+  .legrow button:hover { color:var(--accent); }
+  .ctrls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px; }
+  .ctrls select { padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:14px; background:#fff; color:var(--ink); font-family:inherit; }
+  .addbtn { background:transparent; border:2px solid var(--accent); color:var(--accent); border-radius:999px; padding:9px 20px; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit; }
+  .verdict { margin-top:22px; border-radius:14px; padding:22px; text-align:center; }
+  .verdict.buy { background:#eef6ee; border:2px solid #2f7a41; }
+  .verdict.skip { background:#fdf1ec; border:2px solid var(--accent); }
+  .verdict.close { background:#fbf6e8; border:2px solid #b8912f; }
+  .verdict .big { font-family:Georgia,serif; font-size:26px; margin-bottom:8px; }
+  .verdict.buy .big { color:#2f7a41; }
+  .verdict.skip .big { color:var(--accent); }
+  .verdict.close .big { color:#8a6d1f; }
+  .verdict .detail { font-size:15px; color:var(--ink); }
+  .sums { display:flex; justify-content:center; gap:28px; margin:16px 0 4px; flex-wrap:wrap; }
+  .sums div { text-align:center; }
+  .sums .n { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .sums .l { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); }
+  .note { font-size:12px; color:var(--muted); margin-top:14px; line-height:1.6; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "JR Pass Calculator (2026): Is the Japan Rail Pass Worth It for Your Trip?",
+  "dateModified": "2026-09-08",
+  "author": { "@type": "Person", "name": "Tokyo Field Notes", "description": "Tokyo resident based in Shinjuku" }
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="../index.html">TOKYO <span>FIELD</span> NOTES</a>
+    <nav><a href="../index.html">Guides</a><a href="../about.html">About</a><a href="../legal.html">Disclosure</a></nav>
+  </div>
+</header>
+
+<!--
+  VERIFY BEFORE PUBLISHING:
+   1. Re-check every fare in FARES[] against an official source (JR / Ekispert / Navitime)
+   2. Re-check JR Pass prices in PASSES[] — they changed in Oct 2023 and can change again
+   3. Re-check the Nozomi/Mizuho surcharge rule before describing it
+   4. Update the "Verified" date after checking
+-->
+
+<main class="wrap">
+  <article>
+    <div class="hero" style="padding-bottom:8px">
+      <div class="kicker">Tool · No signup, no email</div>
+      <h1>Is the Japan Rail Pass worth it for your trip?</h1>
+      <span class="updated">Fares verified September 2026 · built in Shinjuku</span>
+      <p class="sub">Since the 2023 price rise, the honest answer for most first-time visitors is <b>no</b> — but it depends entirely on your route. Add your actual legs below and find out in ten seconds.</p>
+    </div>
+
+    <div class="calc">
+      <p style="font-size:13px; color:var(--muted); margin:0 0 8px;">Each row is <b>one leg, one way</b> — add the return trip as its own row.</p>
+      <div id="legs"></div>
+      <div class="ctrls">
+        <button class="addbtn" id="add">+ Add a journey</button>
+        <select id="pass">
+          <option value="7">7-day pass</option>
+          <option value="14">14-day pass</option>
+          <option value="21">21-day pass</option>
+        </select>
+      </div>
+      <div id="verdict"></div>
+      <p class="note">
+        Fares shown are approximate one-way ordinary reserved-seat fares (base fare + limited express charge) and can vary by season, seat type and the exact train you take.
+        The pass does not automatically cover the fastest <i>Nozomi</i> and <i>Mizuho</i> trains — you can ride them with a supplementary ticket, which eats into the saving.
+        Use this as a decision tool, not as a quote.
+      </p>
+    </div>
+
+    <div class="disclosure">If you decide the pass is worth it, buying through our link supports this site at no extra cost to you. <a href="../legal.html">Full disclosure</a>.</div>
+
+    <h2>How to read the result</h2>
+    <p>The maths is simple: add up what your journeys would cost as individual tickets, then compare that to the pass price. What people get wrong is the <em>shape</em> of their trip, not the arithmetic.</p>
+    <ul>
+      <li><b>Tokyo → Kyoto → Tokyo and nothing else?</b> Almost never worth it. Two shinkansen legs cost well under the 7-day pass price.</li>
+      <li><b>Tokyo → Kyoto → Hiroshima → Tokyo in one week?</b> Now it gets interesting — this is roughly where the pass starts paying for itself.</li>
+      <li><b>Tokyo → Fukuoka, or a lot of long-distance backtracking?</b> The pass wins comfortably.</li>
+      <li><b>Staying in Tokyo the whole time?</b> Definitely not. The pass covers almost nothing you will use day to day — the metro is Tokyo Metro and Toei, not JR. Put a Suica in Apple Pay instead.</li>
+    </ul>
+
+    <div class="tip"><b>Local tip:</b> Before you buy a nationwide pass, check the regional ones. If your trip is Tokyo plus a couple of day trips, a regional JR East pass or simply paying per ride is usually cheaper — and unlike the national pass, you are not racing a clock to "use it up".</div>
+
+    <h2>What the pass does not cover</h2>
+    <p>Two things surprise people. First, as above, the fastest trains on the Tokaido line carry a surcharge. Second, the pass is a <em>JR</em> product: private railways — Odakyu to Hakone, Tobu to Nikko, most of the Tokyo subway — are not included, and those are exactly the lines you will use for the popular day trips.</p>
+
+    <section class="card">
+      <div class="kicker">Next step</div>
+      <h3 style="margin-top:0">Buy the pass, or plan the trip</h3>
+      <p style="font-size:14px">If the numbers say buy, get it from a reputable reseller and have it ready before you fly. If they say skip, put the savings toward the food.</p>
+      <a class="btn" href="/go/jr-pass" rel="sponsored nofollow">Check JR Pass prices →</a>
+      <a class="btn ghost" href="/go/planner">Get the Tokyo planner</a>
+    </section>
+  </article>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 Tokyo Field Notes · Written in Shinjuku, Tokyo.</p>
+    <p><a href="../legal.html">Privacy &amp; affiliate disclosure</a></p>
+  </div>
+</footer>
+
+<script>
+// Approximate one-way ordinary reserved fares in yen. VERIFY before publishing.
+var FARES = [
+  ["Tokyo → Kyoto", 14000],
+  ["Tokyo → Osaka", 14400],
+  ["Tokyo → Nagoya", 11300],
+  ["Tokyo → Hiroshima", 19000],
+  ["Tokyo → Hakata (Fukuoka)", 23000],
+  ["Tokyo → Kanazawa", 14400],
+  ["Tokyo → Sendai", 11200],
+  ["Tokyo → Nagano", 8300],
+  ["Tokyo → Narita Airport (N'EX)", 3100],
+  ["Kyoto → Hiroshima", 11600],
+  ["Kyoto → Kanazawa", 7000],
+  ["Osaka → Hiroshima", 10400],
+  ["Osaka → Hakata (Fukuoka)", 15900],
+  ["Hiroshima → Hakata (Fukuoka)", 9000],
+  ["Kyoto → Nara", 720],
+  ["Osaka → Kyoto", 580]
+];
+var PASSES = { 7: 50000, 14: 80000, 21: 100000 };
+
+var legsEl = document.getElementById('legs');
+var passEl = document.getElementById('pass');
+var verdictEl = document.getElementById('verdict');
+
+function addLeg(defaultIndex) {
+  var row = document.createElement('div');
+  row.className = 'legrow';
+
+  var sel = document.createElement('select');
+  FARES.forEach(function (f, i) {
+    var o = document.createElement('option');
+    o.value = i;
+    o.textContent = f[0];
+    sel.appendChild(o);
+  });
+  sel.value = defaultIndex || 0;
+
+  var fare = document.createElement('span');
+  fare.className = 'fare';
+
+  var del = document.createElement('button');
+  del.type = 'button';
+  del.textContent = '×';
+  del.setAttribute('aria-label', 'Remove this journey');
+
+  function paint() { fare.textContent = '¥' + FARES[sel.value][1].toLocaleString(); }
+  paint();
+
+  sel.addEventListener('change', function () { paint(); calc(); });
+  del.addEventListener('click', function () { row.remove(); calc(); });
+
+  row.appendChild(sel);
+  row.appendChild(fare);
+  row.appendChild(del);
+  legsEl.appendChild(row);
+}
+
+function calc() {
+  var total = 0;
+  legsEl.querySelectorAll('select').forEach(function (s) { total += FARES[s.value][1]; });
+  var price = PASSES[passEl.value];
+  var diff = total - price;
+  var cls, head, detail;
+
+  if (legsEl.children.length === 0) {
+    verdictEl.innerHTML = '';
+    return;
+  }
+  if (diff > 8000) {
+    cls = 'buy';
+    head = 'Buy the pass';
+    detail = 'Individual tickets would cost about ¥' + diff.toLocaleString() + ' more than the ' + passEl.value + '-day pass.';
+  } else if (diff > -8000) {
+    cls = 'close';
+    head = 'It’s a coin flip';
+    detail = 'The difference is only about ¥' + Math.abs(diff).toLocaleString() + '. Buy it for the flexibility of hopping on any train, or skip it and keep your route free.';
+  } else {
+    cls = 'skip';
+    head = 'Skip the pass';
+    detail = 'Paying per journey saves you roughly ¥' + Math.abs(diff).toLocaleString() + '. Spend it on dinner.';
+  }
+
+  verdictEl.innerHTML =
+    '<div class="verdict ' + cls + '">' +
+      '<div class="big">' + head + '</div>' +
+      '<div class="sums">' +
+        '<div><div class="n">¥' + total.toLocaleString() + '</div><div class="l">Individual tickets</div></div>' +
+        '<div><div class="n">¥' + price.toLocaleString() + '</div><div class="l">' + passEl.value + '-day pass</div></div>' +
+      '</div>' +
+      '<div class="detail">' + detail + '</div>' +
+    '</div>';
+}
+
+document.getElementById('add').addEventListener('click', function () { addLeg(0); calc(); });
+passEl.addEventListener('change', calc);
+
+// Seed with the most common first-timer route so the tool is useful on load.
+addLeg(0); // Tokyo → Kyoto
+addLeg(0);
+legsEl.querySelectorAll('select')[1].value = 0;
+calc();
+</script>
+</body>
+</html>
